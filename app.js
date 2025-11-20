@@ -136,3 +136,45 @@ btnTorch.addEventListener('click', async () => {
         alert('La linterna no es compatible en este dispositivo o navegador.');
     }
 });
+
+btnShot.addEventListener('click', () => {
+    //captura un frame del video y lo descarga ccomo un png
+    if (!stream) return;
+
+    //ajusta el canvas al tamaño real del video
+    const t = video.videoWidth || 1280;
+    const h = video.videoHeight || 720;
+    canvas.width = t;
+    canvas.Height = h;
+
+    //DIbuja el frame actual en el canvas
+    const ctx =canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, t, h);
+
+    //exporta el contenido del canvas como BLOB y lo muestra o descarga
+    canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+
+        //enlace de descarga
+        const a = document.createElement('a');
+        a.href = url;
+        a.download= 'foto-${Date.now()}.png';
+        a.textContent= 'Descargar foto';
+        a.className= 'btn';
+
+        //miniatura
+
+        const img = document.createElement('img');
+        img.src= url;
+        img.alt= 'captura';
+        img.style.width= '100%';
+
+        //envoltura y push a la galeria
+
+        const wrap =document.createElement('div');
+        wrap.appendChild(img);
+        wrap.appendChild(a);
+        photos.prepend(wrap);
+
+    }, 'image/png');
+});
