@@ -301,7 +301,8 @@ if (btnRingtone){
             ringtoneAudio.pause();
             ringtoneAudio.currentTime=0; //vuelve a reiniciar el audio desde el inicio
             sonando=false;
-            btnRingtone.textContent="Reproducir tono.";
+            btnRingtone.textContent="Reproducir tono";
         }
     });
 }
+
