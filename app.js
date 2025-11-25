@@ -280,3 +280,28 @@ if (btnVibrar){
         }
     });
 }
+//tono de llamada simulado
+let sonando =false;
+let ringtoneAudio = new Audio("assets/old_phone_ring.mp3");
+//ruta del audio
+ringtoneAudio.loop = true; //reproducir un bucle para simular el audio
+const btnRingtone = document.getElementById("btnRingtone");
+if (btnRingtone){
+    btnRingtone.addEventListener("click", () => {
+        if(!sonando){
+            //inicia reproduccion del tono y actualiza el texto del boton
+            ringtoneAudio.play().then(() =>{
+                sonando= true;
+                btnRingtone.textContent="Detener tono.";
+
+            })
+            .catch(err=> alert ("No se pudo reproducir el tono" + err.message));
+        } else{
+            //pausa y reinicia  audio, restableciendo el boton
+            ringtoneAudio.pause();
+            ringtoneAudio.currentTime=0; //vuelve a reiniciar el audio desde el inicio
+            sonando=false;
+            btnRingtone.textContent="Reproducir tono.";
+        }
+    });
+}
